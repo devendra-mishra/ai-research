@@ -1,0 +1,18 @@
+{
+  "candidates": [
+    {
+      "name": "deepseek",
+      "base_url": "https://fast.blazeinfer.ai/v1",
+      "model": "deepseek-ai/deepseek-v4.1-flash",
+      "api_key_env": "BLAZE_API_KEY",
+      "max_tokens": 4096
+    }
+  ],
+  "judge": {
+    "base_url": "https://fast.blazeinfer.ai/v1",
+    "model": "deepseek-ai/deepseek-v4.1-flash",
+    "api_key_env": "BLAZE_API_KEY",
+    "max_tokens": 4096
+  },
+  "system_prompt_file": "../data/system_prompt.json"
+}

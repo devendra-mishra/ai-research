@@ -1,0 +1,40 @@
+{
+  "candidates": [
+    {
+      "name": "ft",
+      "base_url": "http://10.0.12.51:8000/v1",
+      "model": "e2e-docs-qwen3-8b"
+    },
+    {
+      "name": "base",
+      "base_url": "http://10.0.12.51:8001/v1",
+      "model": "qwen3-8b-base",
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    },
+    {
+      "name": "deepseek",
+      "base_url": "https://fast.blazeinfer.ai/v1",
+      "model": "deepseek-ai/deepseek-v4.1-flash",
+      "api_key_env": "BLAZE_API_KEY",
+      "max_tokens": 4096
+    },
+    {
+      "name": "gptoss",
+      "base_url": "https://fast.blazeinfer.ai/v1",
+      "model": "openai/gpt-oss-120b",
+      "api_key_env": "BLAZE_API_KEY",
+      "max_tokens": 4096
+    }
+  ],
+  "judge": {
+    "base_url": "https://fast.blazeinfer.ai/v1",
+    "model": "openai/gpt-oss-120b",
+    "api_key_env": "BLAZE_API_KEY",
+    "max_tokens": 4096
+  },
+  "system_prompt_file": "../data/system_prompt.json"
+}

@@ -1,0 +1,9 @@
+{
+  "candidates": [
+    {"name": "ft",   "base_url": "http://10.0.12.51:8000/v1", "model": "e2e-docs-qwen3-8b"},
+    {"name": "base", "base_url": "http://10.0.12.51:8001/v1", "model": "qwen3-8b-base",
+     "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}}
+  ],
+  "judge": {"base_url": "http://10.0.12.51:8002/v1", "model": "qwen3-235b-judge"},
+  "system_prompt_file": "../data/system_prompt.json"
+}

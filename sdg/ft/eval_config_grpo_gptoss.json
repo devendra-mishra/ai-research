@@ -1,0 +1,26 @@
+{
+  "candidates": [
+    {
+      "name": "grpo100",
+      "base_url": "http://10.0.12.51:8102/v1",
+      "model": "e2e-docs-rag"
+    },
+    {
+      "name": "grpo150",
+      "base_url": "http://10.0.12.51:8103/v1",
+      "model": "e2e-docs-rag"
+    },
+    {
+      "name": "grpo200",
+      "base_url": "http://10.0.12.51:8104/v1",
+      "model": "e2e-docs-rag"
+    }
+  ],
+  "judge": {
+    "base_url": "https://fast.blazeinfer.ai/v1",
+    "model": "openai/gpt-oss-120b",
+    "api_key_env": "BLAZE_API_KEY",
+    "max_tokens": 4096
+  },
+  "system_prompt_file": "../data/system_prompt.json"
+}

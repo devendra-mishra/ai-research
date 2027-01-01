@@ -1,0 +1,16 @@
+{
+  "candidates": [
+    {
+      "name": "ft_rag",
+      "base_url": "http://10.0.12.51:8020/v1",
+      "model": "e2e-docs-rag"
+    }
+  ],
+  "judge": {
+    "base_url": "https://fast.blazeinfer.ai/v1",
+    "model": "openai/gpt-oss-120b",
+    "api_key_env": "BLAZE_API_KEY",
+    "max_tokens": 4096
+  },
+  "system_prompt_file": "../data/system_prompt.json"
+}
