@@ -57,7 +57,7 @@ GRPO model
 | [`e2e-sdg-tutorial/`](e2e-sdg-tutorial/) | **Start here.** Clean, numbered companion code for the guide, one folder per stage (`1-data` … `6-grpo`), with a quick-run script. Paths are configurable through `$SDG`. |
 | [`sdg/`](sdg/) | The original working code the tutorial came from, including every eval config used for the results above and Hugging Face publishing. It has paths hardcoded for the cluster it ran on. |
 | `sdg/gen_qa.py` | Synthetic Q&A generation from Markdown docs with vLLM |
-| `sdg/ft/` | SFT and GRPO training (`train_sft.py`, `grpo_train.py`, FSDP2 configs), shard merging, serving, and evaluation (`eval_remote.py`, `eval_gen.py`, `eval_judge.py`, `eval_config_*.json`) |
+| `sdg/ft/` | SFT and GRPO training (`train_sft.py`, `grpo_train.py`, FSDP2 configs, `grpo_perf.py` timing, `grpo_phase*.sbatch` speed comparisons), shard merging, serving, and evaluation (`eval_remote.py`, `eval_gen.py`, `eval_judge.py`, `eval_config_*.json`) |
 | `sdg/ft/hf/` | Model and dataset cards, scripts to publish to the Hugging Face Hub, and client snippets (Python, curl, offline vLLM) |
 | `sdg/rag/` | Embedding index, reranker, RAG proxy server, recall measurement, and GRPO data builder |
 
@@ -81,6 +81,35 @@ python3 $SDG/ft/eval_remote.py --config eval_config.json \
 sbatch $SDG/rag/build_grpo_data.sbatch                     # 6. GRPO
 sbatch $SDG/ft/grpo.sbatch long --epochs 2
 ```
+
+## GRPO speed options
+
+`sdg/ft/grpo_train.py` has optional flags to make GRPO training faster. All are off by default, so a plain run
+behaves as before. Each flag builds on the one above it:
+
+| Flag | What it does | Needs |
+|---|---|---|
+| `--pack-groups` | Each micro-batch holds whole prompt groups with padding trimmed, and skips groups where every answer got the same reward (zero advantage, so no gradient). The loss is unchanged. | — |
+| `--fused-is` | Drops the separate pass that recomputes old log-probs, and takes the importance-sampling ratio against vLLM's log-probs from the loss forward pass instead. | `--pack-groups` |
+| `--async-rollout` | Runs the judge in the background while the model trains, so training uses rewards from one step behind (one-step off-policy). This does change the training dynamics. | `--pack-groups --fused-is` |
+| `--trace-step N` | Records a CPU/CUDA Chrome trace of step N (counting from 1). | timing on |
+| `--no-phase-timing` | Turns off the per-GPU timing logs. | — |
+
+Timing logs are on by default. `grpo_perf.py` writes one file per GPU to
+`<out>/performance/<SLURM_JOB_ID>/rank-<N>.jsonl`, with timings only: no prompts, responses or error text.
+
+To compare them, the `grpo_phase*.sbatch` scripts each run 30 timed steps from the same SFT checkpoint and record
+GPU use with `nvidia-smi dmon`:
+
+| Script | Flags |
+|---|---|
+| `grpo_phase0.sbatch` | baseline (same settings as the main GRPO run) |
+| `grpo_phase1b.sbatch` | `--pack-groups` |
+| `grpo_phase1c.sbatch` | `--pack-groups --fused-is` |
+| `grpo_phase2.sbatch` | `--pack-groups --fused-is --async-rollout` |
+
+These scripts have the cluster's paths written in and read the judge key from `$HOME/.secrets/blaze_key`.
+Change `SDG` and the key path before you run them elsewhere.
 
 ## Requirements
 
