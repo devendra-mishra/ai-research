@@ -122,4 +122,4 @@ Change `SDG` and the key path before you run them elsewhere.
 
 ## License
 
-The tutorial code is licensed under Apache 2.0 (see [`e2e-sdg-tutorial/LICENSE`](e2e-sdg-tutorial/LICENSE)).
+Apache 2.0. See [`LICENSE`](LICENSE).
